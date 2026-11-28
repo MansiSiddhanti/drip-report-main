@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FarmBuddy design tokens. All colours are HSL channels. */
+@layer base {
+  :root {
+    --background: 70 20% 97%;
+    --foreground: 155 28% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 155 28% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 155 28% 12%;
+
+    --primary: 153 58% 29%;
+    --primary-foreground: 60 30% 98%;
+
+    --secondary: 140 22% 93%;
+    --secondary-foreground: 155 40% 18%;
+
+    --muted: 75 14% 93%;
+    --muted-foreground: 155 8% 40%;
+
+    --accent: 140 24% 92%;
+    --accent-foreground: 155 40% 18%;
+
+    --destructive: 4 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 80 12% 87%;
+    --input: 80 12% 84%;
+    --ring: 153 58% 33%;
+
+    /* Domain colours */
+    --success: 146 58% 36%;
+    --warning: 36 92% 48%;
+    --water: 203 78% 42%;
+    --sun: 32 90% 50%;
+    --soil: 26 38% 38%;
+    --leaf: 96 45% 42%;
+
+    --radius: 0.875rem;
+
+    --sidebar-background: 158 36% 12%;
+    --sidebar-foreground: 140 14% 78%;
+    --sidebar-primary: 140 55% 58%;
+    --sidebar-primary-foreground: 158 36% 10%;
+    --sidebar-accent: 158 28% 19%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 158 24% 20%;
+    --sidebar-ring: 140 55% 58%;
+
+    --shadow-card: 0 1px 2px hsl(155 30% 15% / 0.04), 0 1px 3px hsl(155 30% 15% / 0.06);
+  }
+
+  .dark {
+    --background: 160 22% 7%;
+    --foreground: 90 12% 92%;
+
+    --card: 160 18% 10%;
+    --card-foreground: 90 12% 92%;
+
+    --popover: 160 18% 11%;
+    --popover-foreground: 90 12% 92%;
+
+    --primary: 145 52% 50%;
+    --primary-foreground: 160 30% 8%;
+
+    --secondary: 158 16% 16%;
+    --secondary-foreground: 90 12% 92%;
+
+    --muted: 158 14% 15%;
+    --muted-foreground: 140 8% 62%;
+
+    --accent: 158 16% 17%;
+    --accent-foreground: 90 12% 92%;
+
+    --destructive: 4 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 158 14% 18%;
+    --input: 158 14% 22%;
+    --ring: 145 52% 50%;
+
+    --success: 145 52% 48%;
+    --warning: 38 92% 56%;
+    --water: 200 80% 58%;
+    --sun: 34 92% 58%;
+    --soil: 28 40% 58%;
+    --leaf: 96 45% 55%;
+
+    --sidebar-background: 160 24% 6%;
+    --sidebar-foreground: 140 10% 72%;
+    --sidebar-primary: 145 52% 50%;
+    --sidebar-primary-foreground: 160 30% 8%;
+    --sidebar-accent: 158 18% 13%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 158 16% 13%;
+    --sidebar-ring: 145 52% 50%;
+
+    --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border bg-card text-card-foreground;
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  aside, header[data-app-header], [data-no-print] {
+    display: none !important;
+  }
+  .surface {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  body {
+    background: white;
+  }
+}
